@@ -222,6 +222,20 @@ form .row>*{min-width:0}
 <style>
 .res-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
 .res-head h3{font-size:clamp(26px,3.4vw,34px)}
+.rfold>summary{list-style:none;cursor:pointer;margin-bottom:0;align-items:center;flex-wrap:nowrap}
+.rfold>summary::-webkit-details-marker{display:none}
+.rfold[open]>summary{margin-bottom:16px}
+.rfold .rs{flex:1;display:block}
+.rfold .rs em{display:block;font-style:normal;color:var(--mute);font-size:15px;margin-top:4px}
+.rfold[open] .rs em{display:none}
+.rfold>summary>i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--soft);position:relative;transition:transform .25s}
+.rfold>summary>i::before{content:"";position:absolute;left:14px;top:12px;width:10px;height:10px;border-right:3px solid var(--deep);border-bottom:3px solid var(--deep);transform:rotate(45deg)}
+.rfold[open]>summary>i{transform:rotate(180deg)}
+@media(max-width:560px){.rfold>summary .tag{display:none}}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--deep);box-shadow:0 4px 14px rgba(0,0,0,.14);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s;z-index:8}
+.totop.on{opacity:.85;pointer-events:auto;transform:none}.totop:hover{opacity:1}
+.totop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+@media print{.totop{display:none}}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 20px}
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{background:var(--soft);border-radius:16px;padding:14px}
@@ -262,13 +276,12 @@ form .row>*{min-width:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:30px;font-weight:700;transition:transform .3s;z-index:9}
 .toast.on{transform:translateX(-50%)}
 </style>
-<div class="panel" id="result" aria-live="polite">
-<div class="res-head"><h3 id="resTitle">Your perfect day</h3><span class="tag" id="resDate"></span></div>
+<details class="panel rfold" id="result"><summary class="res-head"><span class="rs"><h3 id="resTitle">Your perfect day</h3><em id="resSum"></em></span><span class="tag" id="resDate"></span><i></i></summary><div aria-live="polite">
 <div class="stats" id="stats"></div>
 <div id="notes"></div>
 <ol class="tl" id="timeline"></ol>
 <div class="resacts"><a class="btn" id="gmaps" target="_blank" rel="noopener">Open route in Google Maps</a><button class="btn alt" type="button" id="copy">Copy plan for WhatsApp</button><button class="btn alt" type="button" id="reset" hidden>Bring back skipped stops</button><button class="btn alt" type="button" id="print" hidden>Print / save PDF</button></div>
-</div>
+</div></details>
 </div>
 </div></section>
 
@@ -369,6 +382,7 @@ footer p{margin:4px 0;font-size:14px}
 <p>A personal, unofficial guide · not a NATO product · places, hours and ratings can change.</p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script>
 {
@@ -644,6 +658,7 @@ function render(){
  const {best,N,rest,notes}=plan(c);
  last={c,best,N};
  if(!best){
+  $('resSum').textContent='Needs a tweak · tap to see why';
   $('stats').innerHTML='';out.innerHTML='';drawMap(null);
   $('notes').innerHTML='<p class="note">Nothing fits lunch and the wine tour in that window. Try leaving earlier, coming back later, or moving the tour time.</p>';
   $('reset').hidden=!skipped.size;return;
@@ -656,6 +671,7 @@ function render(){
  if(!ORIG[$('origin').value]&&!custom[$('origin').value])notes.push('Set your starting point above; until then the plan starts from J5.');
 
  $('notes').innerHTML=notes.map(n=>'<p class="note">'+esc(n)+'</p>').join('');
+ $('resSum').textContent=best.seq.length+' places · '+fmt(c.start)+'–'+fmt(best.back);
  $('stats').innerHTML=[
   [fmt(c.start)+'–'+fmt(best.back),'out and back',1],
   [best.seq.length,'places'],
@@ -784,7 +800,7 @@ $('profiles').addEventListener('click',e=>{
  $('food').value=p.set.food;
  document.querySelectorAll('#chips input').forEach(x=>x.checked=p.set.i.includes(x.value));
  mustOn.clear();p.set.m.forEach(k=>mustOn.add(k));
- skipped.clear();renderMust();render();
+ skipped.clear();renderMust();render();$('result').open=true;
  $('result').scrollIntoView({behavior:'smooth',block:'start'});
 });
 
@@ -797,7 +813,7 @@ $('find').addEventListener('click',setAddress);
 $('addr').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();setAddress()}});
 $('mhEdit').addEventListener('click',()=>{$('musts').open=true});
 $('food').addEventListener('change',()=>{if($('food').value!=='choco'&&mustOn.has('choco')){mustOn.delete('choco');renderMust()}});
-$('form').addEventListener('submit',e=>{e.preventDefault();skipped.clear();render();if(window.innerWidth<920)$('result').scrollIntoView({behavior:'smooth'})});
+$('form').addEventListener('submit',e=>{e.preventDefault();skipped.clear();render();$('result').open=true;if(window.innerWidth<920)$('result').scrollIntoView({behavior:'smooth'})});
 $('form').addEventListener('change',e=>{if(e.target.id==='addr'||e.target.id==='origin'&&!ORIG[e.target.value]&&!custom[e.target.value])return;if(e.target.id!=='date'||e.target.value)render()});
 $('timeline').addEventListener('click',e=>{const b=e.target.closest('[data-skip]');if(!b)return;skipped.add(b.dataset.skip);render()});
 $('reset').addEventListener('click',()=>{skipped.clear();render()});
@@ -810,6 +826,8 @@ $('copy').addEventListener('click',async()=>{
 });
 if(window.top===window){$('print').hidden=false;$('print').addEventListener('click',()=>window.print())}
 document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{const d=$(a.dataset.open+'-d');if(!d)return;e.preventDefault();d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}));
+if(window.innerWidth>=920)$('result').open=true;
+{const tt=$('totop');let on=false;addEventListener('scroll',()=>{const v=scrollY>700;if(v!==on){on=v;tt.classList.toggle('on',v)}},{passive:true});tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}))}
 syncWine();
 renderMust();
 render();
