@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond Lisbon · J5 Arrábida Experience</title>
+<meta name="claude:search" content="A personalised one-day travel planner for the Arrábida and Setúbal region in Portugal, made as a Christmas gift for an international team. Pick a ready-made day or set your own times and tastes, and it builds a timed itinerary around a winery visit, with an illustrated route map, local food picks, a stamp passport and a mini phrasebook. Looks like a premium travel app with an illustrated coastal poster.">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfaf6;--card:#fff;--ink:#12272c;--mute:#55696d;--line:#e3e5de;--soft:#eef5f3;--deep:#0f4c5c;--tq:#2aa89f;--wine:#9b1b45;--sand:#f4ecdc;--onDeep:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b191c;--card:#11262a;--ink:#e8f0ee;--mute:#9db3b2;--line:#21393d;--soft:#16302f;--deep:#0a3540;--wine:#e46a88;--sand:#1d3131}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b191c;--card:#11262a;--ink:#e8f0ee;--mute:#9db3b2;--line:#21393d;--soft:#16302f;--deep:#0a3540;--wine:#e46a88;--sand:#1d3131}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(32px,5vw,46px);margin-bottom:10px}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(48px,7vw,84px) 0}
+.lede{color:var(--mute);max-width:62ch;font-size:17px;margin:0 0 28px}
+a{color:var(--deep)}:root[data-theme=dark] a{color:#7fd6cd}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:#123f4b;color:#fff;overflow:hidden;padding:0}
+.hero svg{display:block;width:100%;height:clamp(420px,62vh,620px)}
+.hero .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(28px,6vh,64px)}
+.ribbon{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);padding:7px 14px;border-radius:40px;font-size:13px;font-weight:600;width:max-content;max-width:100%}
+.ribbon i{width:8px;height:8px;border-radius:50%;background:#ff8fa8;display:block;flex:none}
+.hero h1{font-size:clamp(52px,10vw,112px);margin:18px 0 8px;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,30,40,.35)}
+.hero .sub{font-size:clamp(18px,2.4vw,24px);max-width:30ch;margin:0 0 24px;text-shadow:0 1px 14px rgba(0,30,40,.5)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:40px;border:0;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.main{background:#fff;color:#0f4c5c}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.gift{background:var(--wine);color:#fff;padding:18px 0}
+.gift .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
+.gift b{font-family:Fraunces,Georgia,serif;font-size:20px}
+.gift span{opacity:.92;font-size:15px}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+.wave{animation:drift 9s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:.9}}
+.sunglow{animation:glow 4s ease-in-out infinite alternate}
+</style>
+<header class="hero" id="top">
+<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4c5c"/><stop offset=".45" stop-color="#4f8f95"/><stop offset=".72" stop-color="#f0b48f"/><stop offset="1" stop-color="#fbd9b5"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fc8bd"/><stop offset=".5" stop-color="#2aa89f"/><stop offset="1" stop-color="#0f5f6b"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fff1d6"/><stop offset=".5" stop-color="#ffd9a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient>
+<linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d7a62"/><stop offset="1" stop-color="#1f4f3f"/></linearGradient>
+<linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5f49"/><stop offset="1" stop-color="#173b30"/></linearGradient>
+</defs>
+<rect width="1200" height="600" fill="url(#sky)"/>
+<circle class="sunglow" cx="900" cy="330" r="160" fill="url(#sun)"/>
+<circle cx="900" cy="335" r="44" fill="#fff0d2"/>
+<path d="M0 360 C120 300 210 280 330 300 S540 250 650 290 S860 300 960 330 S1120 320 1200 300 V420 H0Z" fill="#7aa696" opacity=".7"/>
+<path d="M-20 400 C90 330 180 300 300 318 C390 330 430 270 520 262 C620 255 680 320 760 345 C820 362 880 370 940 380 L940 430 H-20Z" fill="url(#hillA)"/>
+<rect y="380" width="1200" height="220" fill="url(#sea)"/>
+<g opacity=".55" stroke="#fff6e4" stroke-width="3" stroke-linecap="round" class="wave">
+<path d="M840 400h120M860 418h90M820 440h150M870 462h70M850 490h110"/>
+</g>
+<g opacity=".25" stroke="#fff" stroke-width="2" stroke-linecap="round" class="wave">
+<path d="M80 470h80M260 520h110M420 455h60M600 540h120M1040 520h90M180 560h70"/>
+</g>
+<path d="M690 400 c8-22 30-30 46-20 c14 8 16 18 18 20Z" fill="#3f5a52"/>
+<path d="M690 400 c8-22 30-30 46-20 l-8 20Z" fill="#567268"/>
+<path d="M-20 600 V420 C60 400 150 395 230 410 C320 428 360 470 430 520 C470 550 500 580 520 600Z" fill="url(#hillB)"/>
+<path d="M150 470 C230 452 330 470 420 520 C380 540 300 520 220 510 C190 505 160 492 150 470Z" fill="#f2e2c2"/>
+<g>
+<rect x="196" y="440" width="26" height="20" fill="#fbf7ef"/><path d="M193 441 209 429 225 441Z" fill="#c0573c"/>
+<rect x="232" y="446" width="22" height="16" fill="#fbf7ef"/><path d="M229 447 243 437 257 447Z" fill="#c0573c"/>
+<rect x="164" y="448" width="22" height="16" fill="#fbf7ef"/><path d="M161 449 175 439 189 449Z" fill="#b24d34"/>
+<rect x="262" y="452" width="18" height="14" fill="#fbf7ef"/><path d="M259 453 271 444 283 453Z" fill="#c0573c"/>
+</g>
+<path d="M760 600 C820 540 900 510 1000 500 C1090 492 1160 505 1220 520 V600Z" fill="#5a2a3c"/>
+<g stroke="#2e6b4f" stroke-width="5" stroke-linecap="round" opacity=".95">
+<path d="M820 600 C860 565 910 545 980 535"/><path d="M880 600 C910 575 960 558 1030 548"/><path d="M950 600 C975 580 1020 566 1090 558"/><path d="M1030 600 C1050 585 1090 575 1160 570"/>
+</g>
+<g fill="#7a1d3f"><circle cx="900" cy="560" r="4"/><circle cx="908" cy="566" r="4"/><circle cx="1000" cy="552" r="4"/><circle cx="1070" cy="566" r="4"/><circle cx="1078" cy="572" r="4"/></g>
+<g fill="#fff" opacity=".9"><circle cx="120" cy="90" r="1.6"/><circle cx="300" cy="60" r="1.2"/><circle cx="520" cy="110" r="1.4"/><circle cx="700" cy="50" r="1.1"/><circle cx="1080" cy="80" r="1.5"/><circle cx="980" cy="140" r="1"/></g>
+</svg>
+<div class="txt"><div class="wrap">
+<span class="ribbon"><i></i>STRIKFORNATO J5 · Christmas 2026</span>
+<h1>Beyond Lisbon</h1>
+<p class="sub">Wine, mountains and the Atlantic. One perfect day in Arrábida, planned just for you.</p>
+<div class="ctas"><a class="btn main" href="#plan">Plan my day</a><a class="btn ghost" href="#ready">Pick a ready-made day</a></div>
+</div></div>
+</header>
+<div class="gift"><div class="wrap"><b>From your Secret Santa</b><span>Two people · three wines each · one unforgettable day. Not the lucky winner? This guide is for all of J5.</span></div></div>
+
+<style>
+.ready{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.prof{position:relative;text-align:left;border:0;border-radius:22px;padding:22px;min-height:210px;cursor:pointer;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.prof:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(15,76,92,.25)}
+.prof h3{font-size:26px}
+.prof p{margin:0;font-size:14px;opacity:.9}
+.prof .k{position:absolute;top:18px;left:22px;font-size:13px;font-weight:700;background:rgba(255,255,255,.18);padding:5px 11px;border-radius:30px}
+.prof svg{position:absolute;right:-10px;top:-6px;width:150px;opacity:.28}
+.prof[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+<section id="ready"><div class="wrap">
+<h2>Choose your kind of day</h2>
+<p class="lede">Tap one and the planner builds it instantly. You can fine-tune everything below.</p>
+<div class="ready" id="profiles"></div>
+</div></section>
+
+<style>
+#plan{background:var(--sand)}
+.planner{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:920px){.planner{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,28px);box-shadow:0 1px 0 var(--line)}
+form .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 14px}
+label.f input,label.f select{display:block;width:100%;margin-top:6px;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;color:var(--ink)}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;margin:6px 0 14px}
+.seg label{flex:1;text-align:center;cursor:pointer;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:14px;font-weight:700;color:var(--mute);padding:0 6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.seg label:has(input:focus-visible){outline:3px solid var(--tq)}
+.lbl{font-size:13px;font-weight:700;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chips label{cursor:pointer;border:1px solid var(--line);border-radius:30px;min-height:40px;padding:0 14px;display:flex;align-items:center;font-size:14px;font-weight:600;background:var(--bg)}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){background:var(--deep);border-color:var(--deep);color:#fff}
+.chips label:has(input:focus-visible){outline:3px solid var(--tq)}
+.toggle{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;cursor:pointer;margin:4px 0 18px}
+.toggle input{width:22px;height:22px;accent-color:var(--deep)}
+.go{width:100%;background:var(--deep);color:#fff;font-size:17px}
+.hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<section id="plan"><div class="wrap">
+<h2>Your day, planned in seconds</h2>
+<p class="lede">The Bacalhôa visit anchors the day. Everything else fits around it, lunch at proper Portuguese time, and you're back home before dinner.</p>
+<div class="planner">
+<form class="panel" id="form" novalidate>
+<label class="f">Travel date<input type="date" id="date"></label>
+<span class="lbl">Leaving from</span>
+<div class="seg"><label><input type="radio" name="origin" value="j5" checked>J5 · Oeiras</label><label><input type="radio" name="origin" value="lis">Lisbon centre</label></div>
+<div class="row"><label class="f">Leave at<input type="time" id="start" value="08:45"></label><label class="f">Home by<input type="time" id="end" value="19:30"></label></div>
+<span class="lbl">Wine experience</span>
+<div class="seg"><label><input type="radio" name="wine" value="yes" checked>Bacalhôa visit</label><label><input type="radio" name="wine" value="no">Skip it</label></div>
+<div class="row" id="wineRow"><label class="f">Booked tour time<input type="time" id="tour" value="15:00"></label><label class="f">Tour length<select id="dur"><option value="60">60 min</option><option value="90" selected>90 min</option><option value="120">120 min</option></select></label></div>
+<label class="f">Lunch craving<select id="food"><option value="choco">Fried cuttlefish (the Setúbal classic)</option><option value="fish">Charcoal-grilled fish</option><option value="meat">Portuguese black pork & meat</option><option value="veg">Light & vegetarian-friendly</option></select></label>
+<span class="lbl">Pace</span>
+<div class="seg"><label><input type="radio" name="pace" value="relaxed">Slow</label><label><input type="radio" name="pace" value="balanced" checked>Balanced</label><label><input type="radio" name="pace" value="explorer">See it all</label></div>
+<span class="lbl">Add to my day</span>
+<div class="chips" id="chips">
+<label><input type="checkbox" value="nature" checked>Beaches & nature</label>
+<label><input type="checkbox" value="food" checked>Markets & sweets</label>
+<label><input type="checkbox" value="culture">Castles & history</label>
+<label><input type="checkbox" value="sunset">Atlantic sunset</label>
+</div>
+<label class="toggle"><input type="checkbox" id="rain">Rainy day? Swap coastal stops for indoor ones</label>
+<button class="btn go" type="submit">Build my day</button>
+<p class="hint">Travel times are planning estimates, not live traffic.</p>
+</form>
+
+<style>
+.res-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
+.res-head h3{font-size:clamp(26px,3.4vw,34px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 20px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--soft);border-radius:16px;padding:14px}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.1}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.hot{background:var(--deep);color:#fff}.stat.hot span{color:#cfe7e4}
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl::before{content:"";position:absolute;left:58px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 11px)}
+.tl li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:22px;padding:8px 0}
+.tl .t{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px;text-align:right;padding-top:14px}
+.tl .dot{position:absolute;left:51px;top:22px;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--deep)}
+.tl .drive{color:var(--mute);font-size:13px;padding:2px 0 2px 0}
+.tl .drive .t{padding-top:0;font-weight:600;font-size:13px}
+.tl .drive .dot{display:none}
+.tl .free{background:var(--soft);border-radius:12px;padding:8px 10px 8px 0;margin:4px 0;color:var(--ink)}.tl .free .t{color:var(--mute)}
+.stop{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;animation:rise .45s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stop h4{font-family:Fraunces,Georgia,serif;font-size:21px;margin:4px 0 4px;line-height:1.15}
+.stop p{margin:4px 0;color:var(--mute);font-size:15px}
+.stop .fact{background:var(--soft);border-radius:12px;padding:10px 12px;color:var(--ink);font-size:14px;margin-top:10px}
+.stop .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:var(--soft);color:var(--deep)}
+:root[data-theme=dark] .tag{color:#9fe0d8}
+.tag.w{background:var(--wine);color:#fff}
+.tag.n{background:var(--deep);color:#fff}
+.stop .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mini{min-height:40px;padding:0 14px;border-radius:30px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
+.mini:hover{border-color:var(--deep)}
+.li-home .stop{background:var(--deep);border-color:var(--deep);color:#fff}
+.li-home .stop p{color:#d4ebe8}
+.li-gift .stop{border:2px solid var(--wine)}
+.li-gift .dot{border-color:var(--wine)}
+.note{background:#fdf1dc;color:#5d4520;border-radius:14px;padding:12px 14px;font-size:14px;margin:0 0 16px}
+:root[data-theme=dark] .note{background:#3a3020;color:#f1dcb4}
+.resacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.resacts .btn{background:var(--deep);color:#fff}
+.resacts .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:30px;font-weight:700;transition:transform .3s;z-index:9}
+.toast.on{transform:translateX(-50%)}
+</style>
+<div class="panel" id="result" aria-live="polite">
+<div class="res-head"><h3 id="resTitle">Your perfect day</h3><span class="tag" id="resDate"></span></div>
+<div class="stats" id="stats"></div>
+<div id="notes"></div>
+<ol class="tl" id="timeline"></ol>
+<div class="resacts"><a class="btn" id="gmaps" target="_blank" rel="noopener">Open route in Google Maps</a><button class="btn alt" type="button" id="copy">Copy plan for WhatsApp</button><button class="btn alt" type="button" id="reset" hidden>Bring back skipped stops</button><button class="btn alt" type="button" id="print" hidden>Print / save PDF</button></div>
+</div>
+</div>
+</div></section>
+
+<style>
+#map{background:var(--deep);color:#fff}
+#map .lede{color:#cfe5e2}
+.mapbox{background:#0b3a46;border-radius:26px;overflow:hidden;position:relative}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapleg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:#cfe5e2}
+.mapleg b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#0f4c5c;font-size:12px;margin-right:6px}
+@keyframes dash{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.route{stroke-dasharray:1;animation:dash 2.4s ease-out both}
+</style>
+<section id="map"><div class="wrap">
+<h2>The route, drawn for you</h2>
+<p class="lede">Across the Tagus, over the Serra da Arrábida and down to the sea. Pins are approximate; use Google Maps for turn-by-turn.</p>
+<div class="mapbox"><svg id="mapsvg" viewBox="0 0 1000 815" role="img" aria-label="Illustrated map of the planned route"></svg></div>
+<div class="mapleg" id="legend"></div>
+</div></section>
+
+<style>
+.dishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:44px}
+.dish{border-radius:20px;padding:18px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.dish h3{font-size:22px;margin-bottom:4px}
+.dish p{margin:0;font-size:14px;opacity:.92}
+.dish small{font-size:13px;font-weight:700;opacity:.85;margin-bottom:auto}
+.rests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.rest{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.rest h3{font-size:22px}
+.rest p{margin:0;color:var(--mute);font-size:15px}
+.rest .score{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1}
+.rest .score small{font-family:Manrope,sans-serif;font-size:13px;color:var(--mute);font-weight:600}
+.rest.king{background:var(--wine);color:#fff;border-color:var(--wine)}
+.rest.king p,.rest.king .score small{color:#f6d5de}
+.rest.king a{color:#fff}
+.rest .pick{align-self:flex-start}
+.small{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<section id="eat"><div class="wrap">
+<h2>Eat like a local</h2>
+<p class="lede">Setúbal is a fishing town, and it eats like one. Here's what to order, and where.</p>
+<div class="dishes" id="dishes"></div>
+<div class="rests" id="rests"></div>
+<p class="small">Ratings are snapshots from public review listings in 2026, not live data. Tap through to Google Maps for today's reviews and opening hours.</p>
+</div></section>
+
+<style>
+#passport{background:var(--sand)}
+.pass{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;cursor:pointer;font-weight:700;font-size:14px;color:var(--mute);transition:transform .2s;line-height:1.25}
+.stamp:hover{transform:rotate(-3deg)}
+.stamp small{font-weight:600;font-size:12px;margin-top:4px}
+.stamp[aria-pressed=true]{border:3px solid var(--wine);color:var(--wine);transform:rotate(-8deg);background:var(--card)}
+.stamp[aria-pressed=true] small::before{content:"Visited · "}
+.passbar{height:12px;background:var(--card);border-radius:10px;overflow:hidden;margin:6px 0 22px}
+.passbar i{display:block;height:100%;background:var(--wine);width:0;transition:width .4s}
+</style>
+<section id="passport"><div class="wrap">
+<h2>Your J5 Arrábida passport</h2>
+<p class="lede" id="passTxt">Tap a stamp when you've been there. Collect them all and brag about it at the next J5 coffee break.</p>
+<div class="passbar"><i id="passBar"></i></div>
+<div class="pass" id="stamps"></div>
+</div></section>
+
+<style>
+.phr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.ph{border-left:4px solid var(--tq);background:var(--card);border-radius:0 16px 16px 0;padding:14px 18px}
+.ph b{font-family:Fraunces,Georgia,serif;font-size:22px;display:block}
+.ph i{color:var(--wine);font-style:normal;font-weight:700;font-size:14px}
+.ph span{display:block;color:var(--mute);font-size:14px}
+</style>
+<section id="speak"><div class="wrap">
+<h2>Speak like a local</h2>
+<p class="lede">Six phrases that will earn you a smile, and maybe an extra slice of torta.</p>
+<div class="phr" id="phrases"></div>
+</div></section>
+
+<style>
+#know{background:var(--soft)}
+.know{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.k{background:var(--card);border-radius:20px;padding:20px}
+.k h3{font-size:21px;margin-bottom:8px}
+.k p{margin:0;color:var(--mute);font-size:15px}
+.k.red{background:var(--wine);color:#fff}.k.red p{color:#f6d5de}
+footer{background:#0b2f38;color:#cfe5e2;padding:48px 0;text-align:center}
+footer b{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,40px);color:#fff;display:block;margin-bottom:8px;font-weight:700}
+footer p{margin:4px 0;font-size:14px}
+@media print{.hero,.gift,#ready,#map,#eat,#passport,#speak,#know,footer,form,.resacts{display:none!important}#plan{background:#fff}.planner{display:block}.panel{box-shadow:none}}
+</style>
+<section id="know"><div class="wrap">
+<h2>Good to know</h2>
+<p class="lede">A few practical notes so the day goes smoothly.</p>
+<div class="know">
+<div class="k red"><h3>Pick a designated driver</h3><p>Three wines each is the gift, not the driving plan. Whoever drives skips the tasting, or you book a taxi or ride-hail for the day.</p></div>
+<div class="k"><h3>Your voucher</h3><p>Book the visit with Bacalhôa in advance and check the meeting point on the voucher: the palace in Vila Fresca and the winery in Vila Nogueira de Azeitão are a few minutes apart. <a href="https://www.bacalhoa.pt/" target="_blank" rel="noopener">bacalhoa.pt</a></p></div>
+<div class="k"><h3>Crossing the Tagus</h3><p>The 25 de Abril bridge is free going south and tolled coming back into Lisbon. Avoid the 08:00–09:30 rush or take the Vasco da Gama bridge.</p></div>
+<div class="k"><h3>Summer access</h3><p>In summer, car access down to Portinho and the Arrábida beaches is restricted and shuttle buses run. Outside summer you can usually drive and park, but follow local signs.</p></div>
+<div class="k"><h3>Mountain road</h3><p>The coastal road through the Serra is narrow and twisty. Only stop at proper lay-bys for the viewpoint photo.</p></div>
+<div class="k"><h3>Sundays & Mondays</h3><p>Many traditional restaurants close one day a week, and the market is closed on Mondays. The planner already takes the usual closing days into account, but always double-check.</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<b>Feliz Natal, J5</b>
+<p>Made with care by a Portuguese colleague, for our international J5 family.</p>
+<p>A personal, unofficial guide · not a NATO product · places, hours and ratings can change.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const toMin=s=>{const [h,m]=(s||'').split(':').map(Number);return h*60+m};
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+
+const ORIG={j5:{name:'J5 · Oeiras',q:'Carcavelos, Oeiras, Portugal',lat:38.682,lon:-9.333},lis:{name:'Lisbon centre',q:'Praça do Comércio, Lisboa',lat:38.7077,lon:-9.1365}};
+
+/* cat: nature/food/culture/sunset/rain; out = outdoor (daylight); open/close in minutes; closed = weekday numbers */
+const P={
+bac:{n:'Quinta da Bacalhôa',a:'Azeitão',lat:38.5262,lon:-8.984,dur:90,q:'Palácio da Bacalhôa, Vila Fresca de Azeitão',
+ d:'Your Christmas gift: a guided visit and three wines each, at one of the most historic estates in Portugal.',
+ f:'The Bacalhôa palace is famous for its 15th and 16th century azulejos, among the oldest tile panels in the country.'},
+mir:{n:'Arrábida viewpoint',a:'Serra da Arrábida',lat:38.487,lon:-8.976,dur:20,out:1,q:'Miradouro do Portinho da Arrábida',
+ d:'The postcard shot: turquoise water, white sand and green cliffs dropping into the Atlantic.',
+ f:'The Serra da Arrábida has been a protected Natural Park since 1976, with rare Mediterranean forest right by the ocean.'},
+por:{n:'Portinho da Arrábida',a:'Serra da Arrábida',lat:38.4795,lon:-8.9825,dur:45,out:1,q:'Portinho da Arrábida',
+ d:'A tiny fishing cove with crystal-clear water. Walk the beach and grab a coffee by the sea.',
+ f:'The little rock in the bay is the Pedra da Anicha, a protected marine reserve.'},
+gal:{n:'Praia de Galapinhos',a:'Serra da Arrábida',lat:38.4857,lon:-8.958,dur:45,out:1,cat:'nature',q:'Praia de Galapinhos',
+ d:'A wild, sheltered beach reached by a short footpath. Wear proper shoes.',
+ f:'Galapinhos was once voted the best beach in Europe in an online poll.'},
+aze:{n:'Vila Nogueira de Azeitão',a:'Azeitão',lat:38.5185,lon:-9.014,dur:40,cat:'sweet',q:'Pastelaria O Cego, Azeitão',
+ d:'A charming village: try a torta de Azeitão at a pastelaria and pick up some local sheep cheese.',
+ f:'Queijo de Azeitão is curdled with thistle flower instead of animal rennet, which gives it that creamy, tangy heart.'},
+mkt:{n:'Mercado do Livramento',a:'Setúbal',lat:38.5233,lon:-8.8918,dur:35,cat:'food',open:480,close:810,closed:[1],q:'Mercado do Livramento, Setúbal',
+ d:'One of Portugal\'s great fish markets, wrapped in hand-painted tiles. Best before lunch.',
+ f:'Look up: the azulejo panels inside show the region\'s fishing and farming life.'},
+town:{n:'Setúbal old town',a:'Setúbal',lat:38.5244,lon:-8.8925,dur:40,cat:'culture',q:'Praça do Bocage, Setúbal',
+ d:'Stroll from Praça do Bocage through the old streets to the riverside.',
+ f:'Bottlenose dolphins live year-round in the Sado estuary, right in front of the city.'},
+fort:{n:'Forte de São Filipe',a:'Setúbal',lat:38.5195,lon:-8.9105,dur:30,out:1,cat:'culture',q:'Forte de São Filipe, Setúbal',
+ d:'A star-shaped fortress with a sweeping view over Setúbal, the Sado and Tróia.',
+ f:'It was built in 1582, when Portugal and Spain shared a king.'},
+pal:{n:'Castelo de Palmela',a:'Palmela',lat:38.5681,lon:-8.9014,dur:40,cat:'culture',q:'Castelo de Palmela',
+ d:'A hilltop castle with views from Lisbon to the Arrábida. Easy parking at the top.',
+ f:'It was the headquarters of the Order of Santiago, a medieval military order of knights.'},
+jmf:{n:'José Maria da Fonseca house',a:'Azeitão',lat:38.5193,lon:-9.0128,dur:50,cat:'rain',open:600,close:1020,q:'Casa Museu José Maria da Fonseca, Azeitão',
+ d:'Indoor plan B: the historic home of Moscatel de Setúbal, with cellars full of old barrels. Book ahead.',
+ f:'Moscatel de Setúbal is a sweet fortified wine; the oldest bottles here are well over a century old.'},
+ses:{n:'Sesimbra',a:'Sesimbra',lat:38.444,lon:-9.1015,dur:50,out:1,cat:'nature',q:'Sesimbra, Portugal',
+ d:'A lively fishing town with a long seafront promenade and a castle on the hill.',
+ f:'Sesimbra\'s fishermen are known for catching black scabbardfish, a deep-sea fish with a fearsome face.'},
+cabo:{n:'Cabo Espichel at sunset',a:'Sesimbra',lat:38.4153,lon:-9.2163,dur:30,out:1,cat:'sunset',q:'Cabo Espichel',
+ d:'Wild cliffs, a lonely lighthouse and an old sanctuary at the edge of Europe. Stay back from the cliff edge.',
+ f:'There are real dinosaur footprints in the cliffs here, visible from the viewpoint.'}
+};
+
+const R=[
+{id:'rei',n:'Casa Santiago – O Rei do Choco Frito',types:['choco'],lat:38.5228,lon:-8.896,dur:90,closed:[0],score:'4.4',cnt:'about 6,000 Google reviews',king:1,q:'Casa Santiago O Rei do Choco Frito, Setúbal',
+ d:'The King of Fried Cuttlefish, serving since 1974. Huge portions, homemade fries, and a queue that proves it. Arrive by 12:15.'},
+{id:'ze',n:'Adega do Zé',types:['choco','fish','meat'],lat:38.524,lon:-8.894,dur:80,closed:[1],q:'Adega do Zé, Setúbal',
+ d:'A local favourite since 1986: choco frito, fish grilled over charcoal and black pork secretos for meat lovers.'},
+{id:'bom',n:'Bombordo',types:['fish'],lat:38.5225,lon:-8.8975,dur:80,closed:[],q:'Restaurante Bombordo, Setúbal',
+ d:'Setúbal\'s original fish rodízio: they keep bringing grilled fish until you say stop.'},
+{id:'baia',n:'Casa da Baía',types:['veg'],lat:38.5247,lon:-8.8885,dur:70,closed:[],score:'4.6',cnt:'about 3,400 Google reviews',q:'Casa da Baía, Setúbal',
+ d:'A bright café and deli on the main avenue with a big terrace, local products and lighter plates. Ask for vegetarian options.'}
+];
+const MKT_SCORE={score:'4.7',cnt:'about 13,000 Google reviews'};
+
+const DISH=[
+['Choco frito','Fried cuttlefish strips with fries and lemon. The dish Setúbal is famous for.','Must try','#9b1b45'],
+['Peixe grelhado','Whole fresh fish grilled over charcoal. Ask what came in this morning.','Lunch','#0f4c5c'],
+['Queijo de Azeitão','Small, creamy sheep\'s cheese. Scoop it with bread.','Starter','#2f6b54'],
+['Torta de Azeitão','Rolled egg-yolk sponge with sweet filling.','Dessert','#b5673b'],
+['Moscatel de Setúbal','The region\'s golden, sweet fortified wine.','Toast','#7a4a12']
+];
+const PHR=[
+['Bom dia!','bong DEE-ah','Good morning'],
+['Uma dose de choco frito, por favor','OO-mah DOH-zeh deh SHOH-koo FREE-too, poor fah-VOR','One portion of fried cuttlefish, please'],
+['Saúde!','sah-OO-deh','Cheers!'],
+['Que vista linda!','keh VEESH-tah LEEN-dah','What a beautiful view!'],
+['A conta, por favor','ah KOHN-tah, poor fah-VOR','The bill, please'],
+['Obrigado / Obrigada','oh-bree-GAH-doo / -dah','Thank you (man / woman speaking)']
+];
+const PROF=[
+{id:'scenic',k:'Nature',n:'The Scenic Escape',d:'Viewpoints, wild beaches and a sunset at the edge of Europe.',bg:'linear-gradient(150deg,#2aa89f,#0f4c5c)',set:{pace:'relaxed',food:'fish',i:['nature','sunset']}},
+{id:'foodie',k:'Flavours',n:'The Foodie Day',d:'Fish market, the King of Choco Frito, tortas and cheese.',bg:'linear-gradient(150deg,#c2410c,#9b1b45)',set:{pace:'balanced',food:'choco',i:['food']}},
+{id:'culture',k:'History',n:'The Cultural Explorer',d:'Castles, a 16th century fortress and Setúbal\'s old town.',bg:'linear-gradient(150deg,#6d5a3a,#2f3e46)',set:{pace:'explorer',food:'choco',i:['culture','food']}},
+{id:'two',k:'For two',n:'The Perfect Day for Two',d:'Slow morning, long lunch, wine, and the sun going down.',bg:'linear-gradient(150deg,#b5673b,#5a2a3c)',set:{pace:'relaxed',food:'choco',i:['sunset','food']}}
+];
+const ICON='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5"><path d="M5 70 30 35l18 22 14-16 33 29"/><circle cx="72" cy="22" r="10"/></svg>';
+
+/* geography */
+const R2=Math.PI/180;
+const km=(a,b)=>{const x=(b.lon-a.lon)*R2*Math.cos((a.lat+b.lat)/2*R2),y=(b.lat-a.lat)*R2;return Math.sqrt(x*x+y*y)*6371};
+function drive(a,b){
+ const d=km(a,b)*1.4, long=d>25;
+ let m=d/(long?62:36)*60+6;
+ if(a.home||b.home)m+=8;
+ return Math.max(10,Math.round(m/5)*5);
+}
+function ptDST(dt){const y=dt.getFullYear();const last=(mo)=>{const d=new Date(y,mo+1,0);d.setDate(d.getDate()-d.getDay());return d};return dt>=last(2)&&dt<last(9)}
+function sunset(dt){
+ const start=new Date(dt.getFullYear(),0,0),N=Math.round((dt-start)/864e5),g=2*Math.PI/365*(N-1);
+ const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+ const de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+ const lat=38.5*R2,ha=Math.acos(Math.cos(90.833*R2)/(Math.cos(lat)*Math.cos(de))-Math.tan(lat)*Math.tan(de))/R2;
+ return 720-4*(-9.0-ha)-eq+(ptDST(dt)?60:0);
+}
+const localISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parseDate=s=>{const [y,m,d]=(s||'').split('-').map(Number);return y?new Date(y,m-1,d,12):new Date()};
+const DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+/* planner */
+const skipped=new Set();
+let last=null;
+function cfg(){
+ const v=n=>document.querySelector('input[name='+n+']:checked').value;
+ const dt=parseDate($('date').value);
+ return{dt,dow:dt.getDay(),origin:v('origin'),start:toMin($('start').value),end:toMin($('end').value),wine:v('wine')==='yes',
+  tour:toMin($('tour').value),dur:+$('dur').value,food:$('food').value,pace:v('pace'),
+  ints:[...document.querySelectorAll('#chips input:checked')].map(x=>x.value),rain:$('rain').checked,sun:sunset(dt)};
+}
+function pickLunch(c){
+ const open=R.filter(r=>!r.closed.includes(c.dow)&&!skipped.has('lunch:'+r.id));
+ return open.find(r=>r.types[0]===c.food)||open.find(r=>r.types.includes(c.food))||open.find(r=>r.id==='baia')||null;
+}
+function solve(c){
+ const N={home:Object.assign({home:1},ORIG[c.origin])};
+ const rest=pickLunch(c);
+ N.lunch=rest?{n:rest.n,a:'Setúbal',lat:rest.lat,lon:rest.lon,dur:rest.dur,q:rest.q,d:rest.d,lunch:1,rest}
+  :{n:'Lunch in Setúbal',a:'Setúbal',lat:38.5235,lon:-8.893,dur:80,q:'restaurants Avenida Luísa Todi Setúbal',d:'Pick any busy tasca on Avenida Luísa Todi: the locals know.',lunch:1};
+ for(const k in P)N[k]=P[k];
+ const must=['lunch'];
+ if(c.wine)must.push('bac');
+ if(!c.rain)must.push('mir','por');
+ const w={};
+ const want=new Set(c.ints);
+ for(const k in P){
+  if(must.includes(k)||skipped.has(k))continue;
+  const p=P[k];
+  if(c.rain&&p.out)continue;
+  if(k==='aze')w[k]=want.has('food')?6:3;
+  else if(k==='jmf'){if(c.rain)w[k]=7}
+  else if(k==='mkt'&&c.rain)w[k]=6;
+  else if(k==='ses'){if(want.has('nature')||want.has('sunset'))w[k]=3}
+  else if(p.cat&&want.has(p.cat))w[k]=p.cat==='sunset'?8:5;
+ }
+ const pool=[...must.filter(m=>!skipped.has(m)||m==='lunch'||m==='bac'),...Object.keys(w)];
+ const needs=must.filter(m=>pool.includes(m));
+ const max={relaxed:5,balanced:6,explorer:8}[c.pace];
+ const T={};const tr=(a,b)=>{const key=a+'>'+b;return T[key]??(T[key]=drive(N[a],N[b]))};
+ let best=null,iters=0;
+ function rec(seq,t,at,rem,score,dr){
+  if(++iters>300000)return;
+  if(needs.every(m=>seq.some(s=>s.id===m))){
+   const leg=tr(at,'home'),back=t+leg;
+   if(back<=c.end){const v=score-(dr+leg)*.02-(back-c.start)*.004;if(!best||v>best.v)best={v,seq:seq.slice(),back,home:leg,drive:dr+leg}}
+  }
+  if(seq.length>=max)return;
+  const hasB=seq.some(s=>s.id==='bac'),hasL=seq.some(s=>s.id==='lunch');
+  for(const id of rem){
+   const n=N[id],leg=tr(at,id);let a=t+leg,d=n.dur;
+   if(id==='bac'){if(a>c.tour-10)continue;a=c.tour;d=c.dur}
+   else if(id==='lunch'){a=Math.max(a,735);if(a>840)continue}
+   else{
+    if(n.closed&&n.closed.includes(c.dow))continue;
+    if(n.open&&a<n.open)a=n.open;
+    if(n.close&&a+d>n.close)continue;
+    if(id==='cabo'){a=Math.max(a,c.sun-35);if(a+d>c.sun+25)continue}
+    else if(n.out&&a+d>c.sun)continue;
+    if(a<570&&!n.out&&id!=='mkt')a=570;
+   }
+   const fin=a+d;
+   if(fin+tr(id,'home')>c.end)continue;
+   if(c.wine&&!hasB&&id!=='bac'&&needs.includes('bac')&&fin+tr(id,'bac')>c.tour-10)continue;
+   if(!hasL&&id!=='lunch'&&fin+tr(id,'lunch')>840)continue;
+   const gain=must.includes(id)?30:(w[id]||1);
+   seq.push({id,a,d,leg});
+   rec(seq,fin,id,rem.filter(x=>x!==id),score+gain,dr+leg);
+   seq.pop();
+  }
+ }
+ rec([],c.start,'home',pool,0,0);
+ return{best,N,rest};
+}
+
+function render(){
+ const c=cfg();
+ const out=$('timeline'),notes=[];
+ $('resDate').textContent=DOW[c.dow]+', '+c.dt.toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+ if(!(c.end>c.start)){$('stats').innerHTML='';out.innerHTML='';$('notes').innerHTML='<p class="note">Your "home by" time needs to be after your departure time.</p>';return}
+ const {best,N,rest}=solve(c);
+ last={c,best,N};
+ if(!best){
+  $('stats').innerHTML='';out.innerHTML='';drawMap(null,c);
+  $('notes').innerHTML='<p class="note">Nothing fits all the essentials in that window. Try leaving earlier, coming back later, or moving the tour time. If you skipped stops, bring them back below.</p>';
+  $('reset').hidden=!skipped.size;return;
+ }
+ if(c.dow===0)notes.push('Sunday: the King of Choco Frito is usually closed, so the planner chose another spot.');
+ if(c.dow===1)notes.push('Monday: Mercado do Livramento and some tascas are closed today.');
+ if(c.rain)notes.push('Rainy-day mode: coastal stops swapped for indoor ones. If it clears up, the viewpoint is only 20 minutes.');
+ const m=c.dt.getMonth();if(m>=5&&m<=8&&!c.rain)notes.push('Summer: car access to Portinho may be restricted. Check for shuttle buses from Setúbal.');
+ if(c.wine)notes.push('Designated driver: no tasting for whoever is driving home.');
+ $('notes').innerHTML=notes.map(n=>'<p class="note">'+esc(n)+'</p>').join('');
+ const stops=best.seq.length;
+ $('stats').innerHTML=[
+  [fmt(c.start)+'–'+fmt(best.back),'out and back',1],
+  [stops,'stops planned'],
+  [Math.floor(best.drive/60)+'h'+String(best.drive%60).padStart(2,'0'),'total driving'],
+  [fmt(c.sun),'sunset today']
+ ].map(s=>'<div class="stat'+(s[2]?' hot':'')+'"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('');
+ const o=N.home;
+ let h='<li class="li-home"><span class="t">'+fmt(c.start)+'</span><span class="dot"></span><div class="stop"><h4>Leave '+esc(o.name)+'</h4><p>Cross the Tagus and head south towards the Serra da Arrábida.</p></div></li>';
+ best.seq.forEach((s,i)=>{
+  const n=N[s.id];
+  h+='<li class="drive"><span class="t"></span><span class="dot"></span><span>Drive · '+s.leg+' min</span></li>';
+  const prevEnd=i?best.seq[i-1].a+best.seq[i-1].d:c.start, gap=s.a-s.leg-prevEnd;
+  if(gap>=25)h+='<li class="drive free"><span class="t">'+fmt(prevEnd)+'</span><span class="dot"></span><span><b>Free time · '+Math.round(gap)+' min.</b> '+(s.id==='bac'?'Arrive early, have a coffee in Azeitão, and take photos of the palace gardens.':s.id==='lunch'?'Wander the riverside along Avenida Luísa Todi and work up an appetite.':'Linger a little longer, there\'s no rush.')+'</span></li>';
+  const gift=s.id==='bac',lunch=s.id==='lunch';
+  const tags='<span class="tag n">Stop '+(i+1)+'</span><span class="tag">'+esc(n.a)+'</span>'+(gift?'<span class="tag w">Your gift</span>':'')+(lunch&&n.rest&&n.rest.king?'<span class="tag w">J5 must-eat</span>':'')+'<span class="tag">'+s.d+' min</span>';
+  const fact=n.f?'<div class="fact"><b>Did you know?</b> '+esc(n.f)+'</div>':'';
+  const can=!gift&&!(lunch&&!n.rest);
+  const skip=can?'<button class="mini" type="button" data-skip="'+(lunch?'lunch:'+n.rest.id:s.id)+'">'+(lunch?'Different restaurant':'Skip this stop')+'</button>':'';
+  h+='<li class="'+(gift?'li-gift':'')+'"><span class="t">'+fmt(s.a)+'</span><span class="dot"></span><div class="stop" style="animation-delay:'+(i*60)+'ms"><div class="meta">'+tags+'</div><h4>'+esc(n.n)+'</h4><p>'+esc(n.d)+'</p>'+fact+'<div class="acts"><a class="mini" target="_blank" rel="noopener" href="'+gm(n.q)+'">Navigate</a>'+skip+'</div></div></li>';
+ });
+ h+='<li class="drive"><span class="t"></span><span class="dot"></span><span>Drive · '+best.home+' min</span></li>';
+ h+='<li class="li-home"><span class="t">'+fmt(best.back)+'</span><span class="dot"></span><div class="stop"><h4>Back at '+esc(o.name)+'</h4><p>Tired, happy, and probably carrying cheese.</p></div></li>';
+ out.innerHTML=h;
+ const way=best.seq.map(s=>N[s.id].q).slice(0,9);
+ $('gmaps').href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o.q)+'&destination='+encodeURIComponent(o.q)+'&travelmode=driving&waypoints='+encodeURIComponent(way.join('|'));
+ $('reset').hidden=!skipped.size;
+ drawMap(best,c);
+ renderRests(c,rest);
+}
+
+/* map */
+const B={w:-9.38,e:-8.80,n:38.76,s:38.39},W=1000,H=815;
+const X=lon=>(lon-B.w)/(B.e-B.w)*W,Y=lat=>(B.n-lat)/(B.n-B.s)*H;
+const path=pts=>'M'+pts.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')+'Z';
+const LAND={
+north:[[-9.45,38.85],[-9.45,38.695],[-9.335,38.676],[-9.27,38.685],[-9.21,38.693],[-9.16,38.70],[-9.12,38.712],[-9.10,38.74],[-9.09,38.85]],
+south:[[-9.235,38.675],[-9.19,38.683],[-9.15,38.687],[-9.12,38.665],[-9.08,38.66],[-9.03,38.68],[-8.98,38.705],[-8.97,38.75],[-8.93,38.80],[-8.90,38.85],[-8.70,38.85],[-8.70,38.50],[-8.82,38.505],[-8.87,38.518],[-8.895,38.522],[-8.925,38.505],[-8.95,38.49],[-8.98,38.477],[-9.03,38.465],[-9.08,38.448],[-9.10,38.442],[-9.15,38.43],[-9.20,38.42],[-9.217,38.412],[-9.21,38.44],[-9.19,38.48],[-9.175,38.52],[-9.19,38.58],[-9.22,38.63]],
+troia:[[-8.895,38.488],[-8.87,38.486],[-8.835,38.44],[-8.81,38.36],[-8.85,38.36],[-8.88,38.45]],
+east:[[-8.70,38.47],[-8.80,38.47],[-8.82,38.44],[-8.79,38.36],[-8.70,38.36]]
+};
+const RIDGE=[[-9.06,38.468],[-9.00,38.49],[-8.95,38.505],[-8.92,38.512],[-8.96,38.488],[-9.01,38.474]];
+function drawMap(best,c){
+ const svg=$('mapsvg');
+ const lab=(t,lon,lat,sz,op,it)=>'<text x="'+X(lon)+'" y="'+Y(lat)+'" fill="#fff" opacity="'+op+'" font-size="'+sz+'" font-family="Fraunces,Georgia,serif" text-anchor="middle"'+(it?' font-style="italic"':'')+'>'+t+'</text>';
+ let s='<rect width="'+W+'" height="'+H+'" fill="#0b3a46"/>';
+ s+='<g opacity=".18" stroke="#7fd6cd" stroke-width="1">'+Array.from({length:12},(_,i)=>'<path d="M0 '+(i*75+20)+'h'+W+'"/>').join('')+'</g>';
+ for(const k in LAND)s+='<path d="'+path(LAND[k])+'" fill="#1f5a4a" stroke="#3f8a72" stroke-width="2"/>';
+ s+='<path d="'+path(RIDGE)+'" fill="#2f7a5c"/>';
+ s+='<path d="M'+X(-9.177)+' '+Y(38.695)+'L'+X(-9.175)+' '+Y(38.684)+'" stroke="#f0b48f" stroke-width="5"/>';
+ s+='<path d="M'+X(-9.035)+' '+Y(38.77)+'L'+X(-8.985)+' '+Y(38.705)+'" stroke="#f0b48f" stroke-width="4" stroke-dasharray="6 5" opacity=".7"/>';
+ s+=lab('Atlantic Ocean',-9.29,38.55,30,.55,1)+lab('Tagus',-9.06,38.70,22,.55,1)+lab('Sado',-8.80,38.48,20,.55,1)+lab('Serra da Arrábida',-9.06,38.535,20,.85)+lab('Lisbon',-9.14,38.735,22,.9)+lab('Setúbal',-8.885,38.545,18,.9);
+ if(best){
+  const pts=[last.N.home,...best.seq.map(x=>last.N[x.id]),last.N.home];
+  let d='M'+X(pts[0].lon)+' '+Y(pts[0].lat);
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],mx=(X(a.lon)+X(b.lon))/2,my=(Y(a.lat)+Y(b.lat))/2,dx=X(b.lon)-X(a.lon),dy=Y(b.lat)-Y(a.lat);d+=' Q'+(mx-dy*.18).toFixed(1)+' '+(my+dx*.18).toFixed(1)+' '+X(b.lon).toFixed(1)+' '+Y(b.lat).toFixed(1)}
+  s+='<path class="route" pathLength="1" d="'+d+'" fill="none" stroke="#ffd9a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  const o=last.N.home;
+  s+='<g><circle cx="'+X(o.lon)+'" cy="'+Y(o.lat)+'" r="16" fill="#9b1b45" stroke="#fff" stroke-width="3"/><text x="'+X(o.lon)+'" y="'+(Y(o.lat)-26)+'" fill="#fff" font-size="20" font-weight="700" text-anchor="middle" font-family="Manrope,sans-serif">'+esc(o.name)+'</text></g>';
+  const placed=[];
+  best.seq.forEach((st,i)=>{
+   const n=last.N[st.id];let x=X(n.lon),y=Y(n.lat);
+   for(const p of placed){if(Math.hypot(p[0]-x,p[1]-y)<34){y+=34}}
+   placed.push([x,y]);
+   s+='<g><circle cx="'+x+'" cy="'+y+'" r="16" fill="#fff" stroke="'+(st.id==='bac'?'#9b1b45':'#2aa89f')+'" stroke-width="4"/><text x="'+x+'" y="'+(y+6)+'" fill="#0f4c5c" font-size="17" font-weight="700" text-anchor="middle" font-family="Manrope,sans-serif">'+(i+1)+'</text></g>';
+  });
+  $('legend').innerHTML=best.seq.map((st,i)=>'<span><b>'+(i+1)+'</b>'+esc(last.N[st.id].n)+'</span>').join('');
+ }else $('legend').innerHTML='';
+ svg.innerHTML=s;
+}
+
+/* food */
+function renderRests(c,chosen){
+ $('rests').innerHTML=R.map(r=>{
+  const closed=r.closed.includes(c.dow);
+  const sc=r.score?'<div class="score">'+r.score+' <small>· '+esc(r.cnt)+'</small></div>':'<div class="score" style="font-size:18px">Local favourite</div>';
+  return '<article class="rest'+(r.king?' king':'')+'">'+(chosen&&chosen.id===r.id?'<span class="tag w pick">In your plan</span>':r.king?'<span class="tag pick">J5 must-eat</span>':'')+'<h3>'+esc(r.n)+'</h3>'+sc+'<p>'+esc(r.d)+'</p><p><b>'+(closed?'Usually closed on '+DOW[c.dow]+'s':'Usually open on '+DOW[c.dow]+'s')+'</b></p><a target="_blank" rel="noopener" href="'+gm(r.q)+'">Google Maps & live reviews</a></article>';
+ }).join('')+'<article class="rest"><span class="tag pick">Before lunch</span><h3>Mercado do Livramento</h3><div class="score">'+MKT_SCORE.score+' <small>· '+MKT_SCORE.cnt+'</small></div><p>Not a restaurant, but the best appetiser in town: fresh fish, fruit, cheese and those tiles. Mornings only, closed Mondays.</p><a target="_blank" rel="noopener" href="'+gm(P.mkt.q)+'">Google Maps & live reviews</a></article>';
+}
+$('dishes').innerHTML=DISH.map(d=>'<div class="dish" style="background:'+d[3]+'"><small>'+esc(d[2])+'</small><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p></div>').join('');
+$('phrases').innerHTML=PHR.map(p=>'<div class="ph"><b>'+esc(p[0])+'</b><i>'+esc(p[1])+'</i><span>'+esc(p[2])+'</span></div>').join('');
+
+/* passport */
+const STAMPS=['bac','mir','por','aze','mkt','town','fort','pal','gal','ses','cabo'];
+const KEY='bl-j5-passport';
+let got=new Set();
+try{got=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+function renderStamps(){
+ $('stamps').innerHTML=STAMPS.map(k=>'<button type="button" class="stamp" data-st="'+k+'" aria-pressed="'+got.has(k)+'">'+esc(P[k].n.replace(' at sunset',''))+'<small>'+esc(P[k].a)+'</small></button>').join('')+'<button type="button" class="stamp" data-st="choco" aria-pressed="'+got.has('choco')+'">Ate choco frito<small>Setúbal</small></button>';
+ const n=[...got].filter(k=>k==='choco'||STAMPS.includes(k)).length,t=STAMPS.length+1;
+ $('passBar').style.width=(n/t*100)+'%';
+ $('passTxt').textContent=n===t?'All '+t+' stamps. You are officially more Portuguese than most of Lisbon.':n?n+' of '+t+' stamps collected. Keep going!':'Tap a stamp when you\'ve been there. Collect all '+t+' and brag about it at the next J5 coffee break.';
+}
+$('stamps').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const k=b.dataset.st;got.has(k)?got.delete(k):got.add(k);try{localStorage.setItem(KEY,JSON.stringify([...got]))}catch(err){}renderStamps()});
+renderStamps();
+
+/* profiles */
+$('profiles').innerHTML=PROF.map(p=>'<button type="button" class="prof" data-p="'+p.id+'" aria-pressed="false" style="background:'+p.bg+'">'+ICON+'<span class="k">'+esc(p.k)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p></button>').join('');
+$('profiles').addEventListener('click',e=>{
+ const b=e.target.closest('[data-p]');if(!b)return;
+ const p=PROF.find(x=>x.id===b.dataset.p);
+ document.querySelectorAll('.prof').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelector('input[name=pace][value='+p.set.pace+']').checked=true;
+ $('food').value=p.set.food;
+ document.querySelectorAll('#chips input').forEach(x=>x.checked=p.set.i.includes(x.value));
+ skipped.clear();render();
+ $('result').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* events */
+$('date').value=localISO(new Date());
+const syncWine=()=>{$('wineRow').style.display=document.querySelector('input[name=wine]:checked').value==='yes'?'':'none'};
+document.querySelectorAll('input[name=wine]').forEach(x=>x.addEventListener('change',syncWine));
+$('form').addEventListener('submit',e=>{e.preventDefault();skipped.clear();render();if(window.innerWidth<920)$('result').scrollIntoView({behavior:'smooth'})});
+$('form').addEventListener('change',e=>{if(e.target.id!=='date'||e.target.value)render()});
+$('timeline').addEventListener('click',e=>{const b=e.target.closest('[data-skip]');if(!b)return;skipped.add(b.dataset.skip);render()});
+$('reset').addEventListener('click',()=>{skipped.clear();render()});
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)};
+$('copy').addEventListener('click',async()=>{
+ if(!last||!last.best)return;
+ const {c,best,N}=last;
+ const lines=['Beyond Lisbon · my Arrábida day ('+DOW[c.dow]+')','',fmt(c.start)+'  Leave '+N.home.name,...best.seq.map(s=>fmt(s.a)+'  '+N[s.id].n+(s.id==='bac'?' (our wine tour)':'')),fmt(best.back)+'  Back home','','Sunset '+fmt(c.sun)+' · Designated driver: no wine!'];
+ try{await navigator.clipboard.writeText(lines.join('\n'));toast('Plan copied. Paste it in your chat!')}catch(err){toast('Copy not available here')}
+});
+if(window.top===window){$('print').hidden=false;$('print').addEventListener('click',()=>window.print())}
+syncWine();
+render();
+}
+</script>
+</body>
+</html>
